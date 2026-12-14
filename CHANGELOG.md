@@ -3,6 +3,18 @@ All notable changes to this project will be documented in this file.
 
 Note that Objective-C class names are prefixed by `SNR`. In the changelog below, these are names used in Swift, without the prefix.
 
+## [6.2.0] - 2026-12-14
+
+IMPORTANT:
+- Minimum deployment target is changed to iOS 15.0. Xcode 27 does not support deployment targets lower than iOS 15.0, and from April 2027 the App Store will not accept apps with a deployment target lower than iOS 15.0.
+- CocoaPods trunk became read-only on December 2, 2026, so version 6.1.3 is the last version available with `pod 'SyneriseSDK'`. Install newer versions with CocoaPods by referencing the podspec from the GitHub repository: `pod 'SyneriseSDK', :podspec => 'https://raw.githubusercontent.com/Synerise/synerise-ios-sdk/<VERSION>/SyneriseSDK.podspec'`. The way of distributing framework by CocoaPods: the podspec downloads the XCFramework from the GitHub release (`SyneriseSDK.xcframework.zip`) instead of cloning the repository. See README or documentation for details.
+
+### Changed
+- Increased time limits in the notification service extension, so that operations and network requests are more likely to complete on slow connections.
+- Optimization of the notification service extension processing.
+- Optimization of the in-app messaging module.
+- Improvements to stability.
+
 ## [6.1.3] - 2026-11-25
 
 ### Fixed

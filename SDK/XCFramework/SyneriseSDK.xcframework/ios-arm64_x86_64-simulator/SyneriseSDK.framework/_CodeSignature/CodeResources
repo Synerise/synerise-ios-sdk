@@ -6,7 +6,7 @@
 	<dict>
 		<key>CoreDatabaseSchema.momd/CoreDatabaseSchema.mom</key>
 		<data>
-		9ybE+FqX7y0ms/crizz9H+9XnXU=
+		tb9B8ksi231yNUXgw3e8OttvBfI=
 		</data>
 		<key>CoreDatabaseSchema.momd/VersionInfo.plist</key>
 		<data>
@@ -110,7 +110,7 @@
 		</data>
 		<key>Headers/SyneriseSDK-Swift.h</key>
 		<data>
-		+yz587VXqKTYCWSKKGIwKW9KGzo=
+		26UJj7WQeIDNYVlaOAsQxr15OZo=
 		</data>
 		<key>Headers/SyneriseSDK.h</key>
 		<data>
@@ -118,47 +118,47 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		PqBY1EubEeFVN3BSirTHD36BOWg=
+		po6cnkwVKDF6lc2a3mOX04FnvYY=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		puCZD4QpOyv9KyxMNZf0HyWWqlg=
+		ShXUXDt0Wo5hi3qeQ64FppOBjME=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		+SZoxUvBSelmBr+VWXuKpmzL064=
+		3mnyHuobtbyqkU8CrZllYCQtHng=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		kZR5eKu0rgYcTzfgBBsIPXIaAHo=
+		OuNFe3PTgBIbWpkBUVegIt0PB8I=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		+SZoxUvBSelmBr+VWXuKpmzL064=
+		3mnyHuobtbyqkU8CrZllYCQtHng=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		DCVOKiTktZ2xJyYk+M1NNhJSmW0=
+		NC42lWkJWdpPbzwpOv18tro2xvw=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		puCZD4QpOyv9KyxMNZf0HyWWqlg=
+		ShXUXDt0Wo5hi3qeQ64FppOBjME=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		jeHFsrNwANAtf5us0gSp9yXbRfs=
+		NDQVPN+47uF9ZZDlbpRrHAV2X60=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		QIswNCyGDLi8M//JV3R5wX3CejE=
+		uabs7f2jQ9GWOXFfAnxrGv1DAes=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		jeHFsrNwANAtf5us0gSp9yXbRfs=
+		NDQVPN+47uF9ZZDlbpRrHAV2X60=
 		</data>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		90FUrrl87VEP0bWqNyq35SoRnHo=
+		k4mig/WZzI/h6DXb/5m6aHsTb14=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -170,7 +170,7 @@
 		</data>
 		<key>SNRInAppDataModelScheme.momd/SNRInAppDataScheme.mom</key>
 		<data>
-		MwwgeK5sZevO+83Jn3U0pUOAXTg=
+		vwMC3PYq6sl+DJhNA7IB+Lhun7w=
 		</data>
 		<key>SNRInAppDataModelScheme.momd/VersionInfo.plist</key>
 		<data>
@@ -178,7 +178,7 @@
 		</data>
 		<key>SNRTrackerEvents.momd/TrackerEvents.mom</key>
 		<data>
-		9r0d9AMz9fq3aGTolSX3+fNZAL8=
+		SikfzpEQFhI0jRsX2R8GTbjsdsw=
 		</data>
 		<key>SNRTrackerEvents.momd/VersionInfo.plist</key>
 		<data>
@@ -209,7 +209,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			eVagaVzwlqJ0mU1WUY//XMJ4V372ahixpozJcueP6UU=
+			kq6J2dgXwAMZxYyaC+47+du0mdl49JBjLtgd1iSfG9M=
 			</data>
 		</dict>
 		<key>CoreDatabaseSchema.momd/VersionInfo.plist</key>
@@ -391,7 +391,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			M5spAJPPzt3ShJUiaV2aRlwNiX2y6yCewwziAFO/bng=
+			VkVXlddKgfz0NYHtXt9GwwJZE7Ar0FZbvOL5WtXW1jw=
 			</data>
 		</dict>
 		<key>Headers/SyneriseSDK.h</key>
@@ -405,70 +405,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			21SHvxwo9vucuYCzFE6piJqHHfKlu7HCvH2KEgfhFEo=
+			KS3WiFzr/YUaHaWld9NaGhQeP8RZSLVlTdNB2qWcMAw=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			b85GlQ0av4CmTsnxCsnt0ecLbLSllW52ufA/a9y4hyw=
+			VEAc32UeL/sOXcznL6rYtbw7Bg/zbrxQfYiN8IbBo+M=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KcQSy1fliaxM+P8bwaGB3Je/lg8xvobzwG+GeOYFqBI=
+			2xy3NNOjzohF3RDRjOS5WNdGFPK5IZxZnT1TcKHTBHU=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			b85GlQ0av4CmTsnxCsnt0ecLbLSllW52ufA/a9y4hyw=
+			VEAc32UeL/sOXcznL6rYtbw7Bg/zbrxQfYiN8IbBo+M=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			JCcUdDawTxxpbNIFaogRomJ7vyNf/tzj9e3q7Lzcd/E=
+			z/JPy7VCNrLlqBDE6Sn5v7t9mMl6WFbcrvY162uw8So=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			21SHvxwo9vucuYCzFE6piJqHHfKlu7HCvH2KEgfhFEo=
+			KS3WiFzr/YUaHaWld9NaGhQeP8RZSLVlTdNB2qWcMAw=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			imv8kV3toAVrSQNz/nMgAXfQlRis45I+rMcKU/REu7I=
+			8sm14opEI4JbsnM0z0fC0FedU4PQQM4HZXvkUZMJEqI=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BJ5RObjw4XvnyITnAHpClJIvPtzbjrPdkDmfPXp2oeY=
+			sVYoVF6XpGG8R7a0Ww8E+y2U32iyJdUDasdNha/ntlk=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			imv8kV3toAVrSQNz/nMgAXfQlRis45I+rMcKU/REu7I=
+			8sm14opEI4JbsnM0z0fC0FedU4PQQM4HZXvkUZMJEqI=
 			</data>
 		</dict>
 		<key>Modules/SyneriseSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ctU/+pTXbbhjeDhtctMCHQm1T3BlcNXaznPKK75jGZ8=
+			AhIYY+aIlSBlzTxfuTy3wsQxbDcrnUVz39HH8m7+btw=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -489,7 +489,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HnD8eTp1XVoN50reQYXCObPSMw4ANCYqQtYYp5ZqK3Y=
+			w4pubYM7Aw+DkkbLROY5uNhtyZ6vuqhaZa5pyG2U1is=
 			</data>
 		</dict>
 		<key>SNRInAppDataModelScheme.momd/VersionInfo.plist</key>
@@ -503,7 +503,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mo9AkIvm5F0ylhRzGYKgi+R9CcvGkppz7QWhSaO3SCM=
+			nvJWkqmhaPEl2O1uLd7SLBWLCjAye7WINGKO+oyrr8s=
 			</data>
 		</dict>
 		<key>SNRTrackerEvents.momd/VersionInfo.plist</key>
