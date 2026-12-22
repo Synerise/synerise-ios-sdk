@@ -375,7 +375,532 @@ extern "C" {
 
 #if defined(__OBJC__)
 
+@class SNRAIAssistant;
+/// <code>AI</code> class
+SWIFT_CLASS_NAMED("AI")
+@interface SNRAI : NSObject
+/// AI Assistant feature of the AI module
+SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) SNRAIAssistant * _Nonnull assistant;)
++ (SNRAIAssistant * _Nonnull)assistant SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+@class SNRAIAssistantChatOptions;
+@class SNRAIAssistantChat;
+@class SNRApiError;
 @class NSString;
+@class SNRAIAssistantConversationInfo;
+/// <code>AIAssistant</code> class
+SWIFT_CLASS_NAMED("AIAssistant")
+@interface SNRAIAssistant : NSObject
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+/// This method starts a new chat with the AI Assistant.
+/// note:
+/// The SDK keeps chats with a weak reference. Keep a strong reference to the chat as long as you use it.
+/// \param options <code>AIAssistantChatOptions</code> object responsible for storing all configuration parameters.
+///
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)startChatWithOptions:(SNRAIAssistantChatOptions * _Nullable)options success:(void (^ _Nonnull)(SNRAIAssistantChat * _Nonnull))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method resumes the chat with the specified thread identifier.
+/// note:
+/// The operation finishes unsuccessfully when the chat of the current customer is not found.
+/// \param threadId Identifier of the chat’s thread.
+///
+/// \param options <code>AIAssistantChatOptions</code> object responsible for storing all configuration parameters.
+///
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)resumeChatWithThreadId:(NSString * _Nonnull)threadId options:(SNRAIAssistantChatOptions * _Nullable)options success:(void (^ _Nonnull)(SNRAIAssistantChat * _Nonnull))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method resumes the most recently used chat of the current customer.
+/// \param options <code>AIAssistantChatOptions</code> object responsible for storing all configuration parameters.
+///
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)resumeLastChatWithOptions:(SNRAIAssistantChatOptions * _Nullable)options success:(void (^ _Nonnull)(SNRAIAssistantChat * _Nonnull))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method retrieves the chat conversations of the current customer.
+/// note:
+/// To continue a conversation, pass its <code>threadId</code> to <code>resumeChat(threadId:options:success:failure:)</code>.
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)getConversationsWithSuccess:(void (^ _Nonnull)(NSArray<SNRAIAssistantConversationInfo *> * _Nonnull))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+@end
+
+SWIFT_ENUM_FWD_DECL(NSUInteger, SNRAIAssistantElementType)
+@class NSNumber;
+SWIFT_CLASS_NAMED("AIAssistantElement")
+@interface SNRAIAssistantElement : SNRBaseModel
+@property (nonatomic, readonly) enum SNRAIAssistantElementType type;
+@property (nonatomic, readonly, copy) NSString * _Nonnull typeName;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable seqNo;
+@property (nonatomic, readonly) BOOL isPartial;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull rawJSON;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+@class SNRAIAssistantProductLink;
+SWIFT_CLASS_NAMED("AIAssistantBubbleTextElement")
+@interface SNRAIAssistantBubbleTextElement : SNRAIAssistantElement
+@property (nonatomic, readonly, copy) NSString * _Nonnull text;
+@property (nonatomic, readonly, copy) NSArray<SNRAIAssistantProductLink *> * _Nonnull productLinks;
+@end
+
+SWIFT_ENUM_FWD_DECL(NSUInteger, SNRAIAssistantButtonActionType)
+SWIFT_CLASS_NAMED("AIAssistantButtonAction")
+@interface SNRAIAssistantButtonAction : SNRBaseModel
+@property (nonatomic, readonly) enum SNRAIAssistantButtonActionType type;
+@property (nonatomic, readonly, copy) NSString * _Nullable content;
+@property (nonatomic, readonly, copy) NSString * _Nullable url;
+@property (nonatomic, readonly, copy) NSString * _Nullable name;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull params;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull command;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull rawJSON;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+typedef SWIFT_ENUM_NAMED(NSUInteger, SNRAIAssistantButtonActionType, "AIAssistantButtonActionType", open) {
+  SNRAIAssistantButtonActionTypeUnknown SWIFT_COMPILE_NAME("unknown") = 0,
+  SNRAIAssistantButtonActionTypeMessage SWIFT_COMPILE_NAME("message") = 1,
+  SNRAIAssistantButtonActionTypeRedirect SWIFT_COMPILE_NAME("redirect") = 2,
+  SNRAIAssistantButtonActionTypeCustom SWIFT_COMPILE_NAME("custom") = 3,
+  SNRAIAssistantButtonActionTypeCommand SWIFT_COMPILE_NAME("command") = 4,
+};
+
+@class SNRAIAssistantTooltip;
+SWIFT_CLASS_NAMED("AIAssistantButtonElement")
+@interface SNRAIAssistantButtonElement : SNRAIAssistantElement
+@property (nonatomic, readonly, copy) NSString * _Nonnull text;
+@property (nonatomic, readonly, copy) NSString * _Nullable iconLeft;
+@property (nonatomic, readonly, copy) NSString * _Nullable iconRight;
+@property (nonatomic, readonly, strong) SNRAIAssistantTooltip * _Nullable tooltip;
+@property (nonatomic, readonly) BOOL isDisabled;
+@property (nonatomic, readonly, strong) SNRAIAssistantButtonAction * _Nonnull action;
+@end
+
+@class SNRAIAssistantProduct;
+SWIFT_CLASS_NAMED("AIAssistantCarouselElement")
+@interface SNRAIAssistantCarouselElement : SNRAIAssistantElement
+@property (nonatomic, readonly, copy) NSArray<SNRAIAssistantProduct *> * _Nonnull products;
+@end
+
+@protocol SNRAIAssistantChatDelegate;
+SWIFT_ENUM_FWD_DECL(NSInteger, SNRAIAssistantChatState)
+@class SNRAIAssistantMessage;
+@class SNRAIAssistantHistory;
+@class SNRAIAssistantPublicSettings;
+SWIFT_ENUM_FWD_DECL(NSUInteger, SNRAIAssistantFeedbackVote)
+/// <code>AIAssistantChat</code> class
+SWIFT_CLASS_NAMED("AIAssistantChat")
+@interface SNRAIAssistantChat : NSObject
+@property (nonatomic, weak) id <SNRAIAssistantChatDelegate> _Nullable delegate;
+/// Identifier of the chat’s thread. It is <code>nil</code> until the first turn of a new chat assigns it.
+@property (nonatomic, readonly, copy) NSString * _Nullable threadId;
+/// Title of the conversation. It is <code>nil</code> until the chat receives a title and while the chat is invalidated.
+/// The title is saved with the chat on the device, so a chat resumed on the same device has it right away.
+@property (nonatomic, readonly, copy) NSString * _Nullable title;
+/// Current state of the chat
+@property (nonatomic, readonly) enum SNRAIAssistantChatState state;
+/// Additional context sent with every turn of the chat. A new value replaces the whole context.
+/// When the chat has a thread identifier, the context is temporarily saved on the device.
+@property (nonatomic, copy) NSDictionary<NSString *, id> * _Nullable additionalContext;
+/// This method checks if the chat is invalidated.
+- (BOOL)isInvalidated SWIFT_WARN_UNUSED_RESULT;
+/// This method sets one value in the additional context of the chat. Other values are not modified.
+/// \param value Value of the context entry.
+///
+/// \param key Key of the context entry.
+///
+- (void)setAdditionalContextValue:(id _Nonnull)value forKey:(NSString * _Nonnull)key;
+/// This method cancels the turn in progress.
+/// The previews of the turn are retracted, the delegate receives an error with <code>hasEndedTurn</code> set to <code>true</code>, and the chat goes back to the <code>ready</code> state.
+/// note:
+/// If no turn is in progress, this method does nothing.
+- (void)cancelTurn;
+/// This method retrieves the messages of the turns completed by this chat object.
+/// note:
+/// The messages are kept only in memory. To get the earlier messages of the thread, use <code>getHistory(success:failure:)</code>.
+/// note:
+/// While the chat is invalidated, this method returns an empty array.
+- (NSArray<SNRAIAssistantMessage *> * _Nonnull)getMessages SWIFT_WARN_UNUSED_RESULT;
+/// This method retrieves the complete messages of the turn in progress. Previews are not included.
+/// note:
+/// If no turn is in progress, this method returns an empty array.
+- (NSArray<SNRAIAssistantMessage *> * _Nonnull)getRunningTurnMessages SWIFT_WARN_UNUSED_RESULT;
+/// This method retrieves the history of the chat’s thread.
+/// note:
+/// The chat must have a thread identifier.
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)getHistoryWithSuccess:(void (^ _Nonnull)(SNRAIAssistantHistory * _Nonnull))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method starts the first turn of a new chat.
+/// Without a text, the assistant opens the conversation with a welcome message. With a text, the text is sent as the user’s first message.
+/// It returns <code>true</code> if the turn started. Otherwise, it returns <code>false</code> and the delegate receives the error.
+/// note:
+/// This method works only in a chat without a thread identifier.
+/// \param text Text of the user’s first message. An empty text is treated as <code>nil</code>.
+///
+- (BOOL)requestWelcomeMessage:(NSString * _Nullable)text;
+/// This method sends the user’s message and starts a turn.
+/// In a new chat without a thread identifier, the message starts the first turn.
+/// It returns <code>true</code> if the turn started. Otherwise, it returns <code>false</code> and the delegate receives the error.
+/// \param text Text of the message.
+///
+- (BOOL)sendMessage:(NSString * _Nonnull)text;
+/// This method performs the action of a button from an assistant message:
+/// <ul>
+///   <li>
+///     <code>message</code>: starts a turn with the content of the action (or the text of the button) and the action parameters. The chat must have a thread identifier.
+///   </li>
+///   <li>
+///     <code>redirect</code>: passes an http or https address to <code>snr_handledAction(url:source:)</code> and other links to <code>snr_handledAction(deepLink:source:)</code> of <code>SyneriseDelegate</code>, with the <code>AIAssistant</code> source. If <code>SyneriseDelegate</code> does not implement these methods, the SDK opens the link.
+///   </li>
+///   <li>
+///     <code>custom</code>: calls <code>snr_chat(_:didRequestCustomAction:parameters:)</code> of the chat delegate.
+///   </li>
+///   <li>
+///     <code>command</code>: calls <code>snr_chat(_:didRequestCommand:)</code> of the chat delegate.
+///   </li>
+/// </ul>
+/// It returns <code>true</code> if the turn started or the action was handled. It returns <code>false</code> if the turn could not start (the delegate receives the error) or the action could not be handled, for example when the link is malformed or when the chat delegate does not implement the method for a <code>custom</code> or <code>command</code> action.
+/// note:
+/// A button from a preview message cannot be used. A disabled button does nothing and the method returns <code>false</code>.
+/// \param button The button from an assistant message.
+///
+- (BOOL)sendButtonAction:(SNRAIAssistantButtonElement * _Nonnull)button;
+/// This method retrieves the public settings of the chat’s assistant.
+/// After the first successful request, the settings are kept in the chat and returned without a request.
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)getPublicSettingsWithSuccess:(void (^ _Nonnull)(SNRAIAssistantPublicSettings * _Nonnull))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method reports a click on a product from a <code>carousel</code> element.
+/// note:
+/// The chat must have a thread identifier.
+/// note:
+/// To report the click and perform the product action in one call, use <code>handleProductClick(product:)</code>.
+/// \param product The product from an assistant message. It must have an <code>itemId</code>.
+///
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)reportProductClick:(SNRAIAssistantProduct * _Nonnull)product success:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method reports a click on a product link from a <code>bubbleText</code> element.
+/// note:
+/// The chat must have a thread identifier.
+/// note:
+/// To report the click and open the link in one call, use <code>handleProductLinkClick(productLink:)</code>.
+/// \param productLink The product link from an assistant message.
+///
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)reportProductLinkClick:(SNRAIAssistantProductLink * _Nonnull)productLink success:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+/// This method reports a click on a product from a <code>carousel</code> element and performs the action of the product.
+/// It returns <code>true</code> if the action was handled. It returns <code>false</code> for a product from a preview message, a product without an action, and an action that cannot be handled.
+/// \param product The product from an assistant message.
+///
+- (BOOL)handleProductClick:(SNRAIAssistantProduct * _Nonnull)product;
+/// This method reports a click on a product link from a <code>bubbleText</code> element and opens its URL like the <code>redirect</code> action of a button.
+/// It returns <code>true</code> if the URL was handled. It returns <code>false</code> for a product link from a preview message and for a missing or malformed URL.
+/// \param productLink The product link from an assistant message.
+///
+- (BOOL)handleProductLinkClick:(SNRAIAssistantProductLink * _Nonnull)productLink;
+/// This method sends the user’s rating of an assistant message.
+/// note:
+/// The chat must have a thread identifier.
+/// note:
+/// A turn can be rated only once.
+/// \param message The assistant message whose turn is rated. It must have a <code>seqNo</code>.
+///
+/// \param vote Vote of the feedback.
+///
+/// \param comment Optional comment of up to 230 characters.
+///
+/// \param success A closure to be executed when the operation finishes successfully.
+///
+/// \param failure A closure to be executed when the operation finishes unsuccessfully.
+///
+- (void)sendResponseFeedback:(SNRAIAssistantMessage * _Nonnull)message vote:(enum SNRAIAssistantFeedbackVote)vote comment:(NSString * _Nullable)comment success:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(SNRApiError * _Nonnull))failure;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+@class SNRAIAssistantToolStatus;
+@class SNRAIAssistantChatError;
+@class SNRAIAssistantTurn;
+/// <code>AIAssistantChatDelegate</code> protocol
+/// A delegate to handle events from an AI Assistant chat.
+SWIFT_PROTOCOL_NAMED("AIAssistantChatDelegate")
+@protocol SNRAIAssistantChatDelegate
+/// This method is called when the chat receives a complete message.
+/// \param chat The chat that received the message.
+///
+/// \param message The received message. It is an assistant message (<code>ai</code>) or the user’s message (<code>human</code>).
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didReceiveMessage:(SNRAIAssistantMessage * _Nonnull)message;
+@optional
+/// This method is called when the chat receives a newer preview of an assistant message that is still being streamed.
+/// \param chat The chat that received the preview.
+///
+/// \param message The preview of the message. A later preview or the complete message with the same <code>messageId</code> replaces it.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didReceivePartialMessage:(SNRAIAssistantMessage * _Nonnull)message;
+/// This method is called when previews of messages are retracted and should be removed.
+/// \param chat The chat that retracted the previews.
+///
+/// \param messageIds The identifiers of the retracted previews.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didRetractPartialMessagesWithIds:(NSArray<NSString *> * _Nonnull)messageIds;
+/// This method is called when the assistant starts or finishes using a tool.
+/// \param chat The chat that received the tool status.
+///
+/// \param toolStatus The status of the tool. The <code>toolCallId</code> connects the start and the end of the same tool call.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didChangeToolStatus:(SNRAIAssistantToolStatus * _Nonnull)toolStatus;
+/// This method is called when the chat receives its title.
+/// \param chat The chat that received the title.
+///
+/// \param title The title of the conversation.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didChangeTitle:(NSString * _Nonnull)title;
+/// This method is called when the chat gets the identifier of its thread.
+/// \param chat The chat that got the identifier.
+///
+/// \param threadId The identifier of the thread. Use it to resume the chat later.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didAssignThreadId:(NSString * _Nonnull)threadId;
+@required
+/// This method is called when an error occurs in the chat.
+/// note:
+/// The <code>hasEndedTurn</code> property of the error tells whether it ended the turn in progress.
+/// \param chat The chat in which the error occurred.
+///
+/// \param error The error describing the failure.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didReceiveError:(SNRAIAssistantChatError * _Nonnull)error;
+@optional
+/// This method is called when the state of the chat changes.
+/// \param chat The chat whose state changed.
+///
+/// \param state The new state of the chat.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didChangeState:(enum SNRAIAssistantChatState)state;
+@required
+/// This method is called when a turn of the chat is completed.
+/// \param chat The chat whose turn was completed.
+///
+/// \param turn The completed turn with the messages sent by the server: the user’s message, if the server sent it, and the assistant’s answer.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didCompleteTurn:(SNRAIAssistantTurn * _Nonnull)turn;
+@optional
+/// This method is called when the user uses a button with a custom action.
+/// note:
+/// If this method is not implemented, the button action is not handled and <code>sendButtonAction(button:)</code> returns <code>false</code>.
+/// \param chat The chat with the button.
+///
+/// \param name The name of the custom action.
+///
+/// \param parameters The parameters of the custom action.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didRequestCustomActionWithName:(NSString * _Nonnull)name parameters:(NSDictionary<NSString *, id> * _Nonnull)parameters;
+/// This method is called when the user uses a button with a command action.
+/// note:
+/// If this method is not implemented, the button action is not handled and <code>sendButtonAction(button:)</code> returns <code>false</code>.
+/// \param chat The chat with the button.
+///
+/// \param command The command of the button.
+///
+- (void)SNR_chat:(SNRAIAssistantChat * _Nonnull)chat didRequestCommand:(NSDictionary<NSString *, id> * _Nonnull)command;
+@end
+
+SWIFT_CLASS_NAMED("AIAssistantChatOptions")
+@interface SNRAIAssistantChatOptions : NSObject
+@property (nonatomic, copy) NSString * _Nullable assistantId;
+@property (nonatomic, copy) NSDictionary<NSString *, id> * _Nullable additionalContext;
+@property (nonatomic) BOOL isHumanMessageEchoEnabled;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
+@end
+
+/// <code>AIAssistantChatState</code> enum
+typedef SWIFT_ENUM_NAMED(NSInteger, SNRAIAssistantChatState, "AIAssistantChatState", open) {
+  SNRAIAssistantChatStateReady SWIFT_COMPILE_NAME("ready") = 0,
+  SNRAIAssistantChatStateResponding SWIFT_COMPILE_NAME("responding") = 1,
+  SNRAIAssistantChatStateInvalidated SWIFT_COMPILE_NAME("invalidated") = 2,
+};
+
+@class NSDate;
+SWIFT_CLASS_NAMED("AIAssistantConversationInfo")
+@interface SNRAIAssistantConversationInfo : SNRBaseModel
+@property (nonatomic, readonly, copy) NSString * _Nonnull threadId;
+@property (nonatomic, readonly, copy) NSString * _Nullable agentType;
+@property (nonatomic, readonly, copy) NSDate * _Nullable createdAt;
+@property (nonatomic, readonly, copy) NSString * _Nullable title;
+@property (nonatomic, readonly, copy) NSString * _Nullable summary;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nullable meta;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+typedef SWIFT_ENUM_NAMED(NSUInteger, SNRAIAssistantElementType, "AIAssistantElementType", open) {
+  SNRAIAssistantElementTypeUnknown SWIFT_COMPILE_NAME("unknown") = 0,
+  SNRAIAssistantElementTypeText SWIFT_COMPILE_NAME("text") = 1,
+  SNRAIAssistantElementTypeBubbleText SWIFT_COMPILE_NAME("bubbleText") = 2,
+  SNRAIAssistantElementTypeCarousel SWIFT_COMPILE_NAME("carousel") = 3,
+  SNRAIAssistantElementTypeButton SWIFT_COMPILE_NAME("button") = 4,
+};
+
+SWIFT_CLASS_NAMED("AIAssistantFeedback")
+@interface SNRAIAssistantFeedback : SNRBaseModel
+@property (nonatomic, readonly) enum SNRAIAssistantFeedbackVote vote;
+@property (nonatomic, readonly, copy) NSString * _Nullable comment;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+typedef SWIFT_ENUM_NAMED(NSUInteger, SNRAIAssistantFeedbackVote, "AIAssistantFeedbackVote", open) {
+  SNRAIAssistantFeedbackVotePositive SWIFT_COMPILE_NAME("positive") = 0,
+  SNRAIAssistantFeedbackVoteNegative SWIFT_COMPILE_NAME("negative") = 1,
+};
+
+SWIFT_CLASS_NAMED("AIAssistantHistory")
+@interface SNRAIAssistantHistory : NSObject
+@property (nonatomic, readonly, copy) NSString * _Nonnull threadId;
+@property (nonatomic, readonly, copy) NSArray<SNRAIAssistantMessage *> * _Nonnull messages;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_ENUM_FWD_DECL(NSUInteger, SNRAIAssistantMessageType)
+SWIFT_CLASS_NAMED("AIAssistantMessage")
+@interface SNRAIAssistantMessage : SNRBaseModel
+@property (nonatomic, readonly) enum SNRAIAssistantMessageType type;
+@property (nonatomic, readonly, copy) NSArray<SNRAIAssistantElement *> * _Nonnull elements;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable seqNo;
+@property (nonatomic, readonly) BOOL isHighlighted;
+@property (nonatomic, readonly, copy) NSString * _Nullable correlationId;
+@property (nonatomic, readonly, copy) NSString * _Nullable messageId;
+@property (nonatomic, readonly) BOOL isPartial;
+@property (nonatomic, readonly, strong) SNRAIAssistantFeedback * _Nullable feedback;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull rawJSON;
+- (BOOL)isAIMessage SWIFT_WARN_UNUSED_RESULT;
+- (BOOL)isHumanMessage SWIFT_WARN_UNUSED_RESULT;
+- (NSString * _Nullable)getHumanText SWIFT_WARN_UNUSED_RESULT;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+typedef SWIFT_ENUM_NAMED(NSUInteger, SNRAIAssistantMessageType, "AIAssistantMessageType", open) {
+  SNRAIAssistantMessageTypeUnknown SWIFT_COMPILE_NAME("unknown") = 0,
+  SNRAIAssistantMessageTypeHuman SWIFT_COMPILE_NAME("human") = 1,
+  SNRAIAssistantMessageTypeAI SWIFT_COMPILE_NAME("ai") = 2,
+};
+
+SWIFT_CLASS_NAMED("AIAssistantProduct")
+@interface SNRAIAssistantProduct : SNRBaseModel
+@property (nonatomic, readonly, copy) NSString * _Nullable itemId;
+@property (nonatomic, readonly, copy) NSString * _Nullable imageUrl;
+@property (nonatomic, readonly, copy) NSString * _Nullable title;
+@property (nonatomic, readonly, copy) NSString * _Nullable descriptionText;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable price;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable salePrice;
+@property (nonatomic, readonly, copy) NSString * _Nullable currency;
+@property (nonatomic, readonly, copy) NSArray<NSString *> * _Nonnull meta;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull attributes;
+@property (nonatomic, readonly, strong) SNRAIAssistantButtonAction * _Nullable action;
+@property (nonatomic, readonly, copy) NSString * _Nullable correlationId;
+@property (nonatomic, readonly, copy) NSString * _Nullable campaignId;
+@property (nonatomic, readonly, copy) NSString * _Nullable searchCorrelationId;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable seqNo;
+@property (nonatomic, readonly) BOOL isPartial;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull rawJSON;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS_NAMED("AIAssistantProductLink")
+@interface SNRAIAssistantProductLink : SNRBaseModel
+@property (nonatomic, readonly, copy) NSString * _Nonnull itemId;
+@property (nonatomic, readonly, copy) NSString * _Nonnull url;
+@property (nonatomic, readonly, copy) NSString * _Nullable correlationId;
+@property (nonatomic, readonly, copy) NSString * _Nullable campaignId;
+@property (nonatomic, readonly, copy) NSString * _Nullable searchCorrelationId;
+@property (nonatomic, readonly, strong) NSNumber * _Nullable seqNo;
+@property (nonatomic, readonly) BOOL isPartial;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull rawJSON;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS_NAMED("AIAssistantPublicSettings")
+@interface SNRAIAssistantPublicSettings : SNRBaseModel
+@property (nonatomic, readonly) BOOL isResponseFeedbackEnabled;
+@property (nonatomic, readonly) BOOL isAssistantVisible;
+@property (nonatomic, readonly) BOOL isCartEnabled;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull rawJSON;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS_NAMED("AIAssistantTextElement")
+@interface SNRAIAssistantTextElement : SNRAIAssistantElement
+@property (nonatomic, readonly, copy) NSString * _Nonnull text;
+@end
+
+SWIFT_ENUM_FWD_DECL(NSUInteger, SNRAIAssistantToolStatusType)
+SWIFT_CLASS_NAMED("AIAssistantToolStatus")
+@interface SNRAIAssistantToolStatus : SNRBaseModel
+@property (nonatomic, readonly) enum SNRAIAssistantToolStatusType type;
+@property (nonatomic, readonly, copy) NSString * _Nonnull toolCallId;
+@property (nonatomic, readonly, copy) NSString * _Nullable displayName;
+@property (nonatomic, readonly, copy) NSDictionary<NSString *, id> * _Nonnull arguments;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+typedef SWIFT_ENUM_NAMED(NSUInteger, SNRAIAssistantToolStatusType, "AIAssistantToolStatusType", open) {
+  SNRAIAssistantToolStatusTypeUnknown SWIFT_COMPILE_NAME("unknown") = 0,
+  SNRAIAssistantToolStatusTypeStarted SWIFT_COMPILE_NAME("started") = 1,
+  SNRAIAssistantToolStatusTypeCompleted SWIFT_COMPILE_NAME("completed") = 2,
+  SNRAIAssistantToolStatusTypeFailed SWIFT_COMPILE_NAME("failed") = 3,
+};
+
+SWIFT_CLASS_NAMED("AIAssistantTooltip")
+@interface SNRAIAssistantTooltip : SNRBaseModel
+@property (nonatomic, readonly, copy) NSString * _Nonnull title;
+@property (nonatomic, readonly, copy) NSString * _Nullable descriptionText;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS_NAMED("AIAssistantTurn")
+@interface SNRAIAssistantTurn : NSObject
+@property (nonatomic, readonly, strong) NSNumber * _Nullable seqNo;
+@property (nonatomic, readonly, copy) NSArray<SNRAIAssistantMessage *> * _Nonnull messages;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+SWIFT_CLASS_NAMED("AIAssistantUnknownElement")
+@interface SNRAIAssistantUnknownElement : SNRAIAssistantElement
+@end
+
 @class SNRTrackerParams;
 SWIFT_CLASS_NAMED("Event")
 @interface SNREvent : NSObject <NSCopying>
@@ -399,7 +924,6 @@ SWIFT_CLASS_NAMED("AppearedInLocationEvent")
 - (nonnull instancetype)initWithLabel:(NSString * _Nonnull)label andLocation:(CLLocation * _Nonnull)location andParams:(SNRTrackerParams * _Nullable)params OBJC_DESIGNATED_INITIALIZER;
 @end
 
-@class NSDate;
 /// <code>AssignVoucherData</code> class
 SWIFT_CLASS_NAMED("AssignVoucherData")
 @interface SNRAssignVoucherData : SNRBaseModel
@@ -486,7 +1010,6 @@ SWIFT_CLASS_NAMED("CartEvent")
 
 @protocol SNRClientStateDelegate;
 @class SNRClientRegisterAccountContext;
-@class SNRApiError;
 @class SNRClientConditionalAuthResult;
 SWIFT_ENUM_FWD_DECL(NSUInteger, SNRClientIdentityProvider)
 @class SNRClientAuthenticationContext;
@@ -973,7 +1496,6 @@ SWIFT_CLASS_NAMED("ClientEventData")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
-@class NSNumber;
 /// <code>ClientEventsApiQuery</code> class.
 SWIFT_CLASS_NAMED("ClientEventsApiQuery")
 @interface SNRClientEventsApiQuery : NSObject
@@ -2203,6 +2725,36 @@ SWIFT_CLASS_NAMED("SNRError")
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder SWIFT_UNAVAILABLE;
 @end
 
+SWIFT_ENUM_FWD_DECL(NSUInteger, SNRAIAssistantChatErrorType)
+SWIFT_CLASS_NAMED("SNRAIAssistantChatError")
+@interface SNRAIAssistantChatError : SNRError
+@property (nonatomic, readonly) enum SNRAIAssistantChatErrorType type;
+@property (nonatomic, readonly) NSInteger retryAfterSeconds;
+@property (nonatomic, readonly) NSInteger httpCode;
+@property (nonatomic, readonly, copy) NSString * _Nullable errorCode;
+@property (nonatomic, readonly, copy) NSString * _Nullable stage;
+@property (nonatomic, readonly) BOOL hasEndedTurn;
+- (nonnull instancetype)initWithDomain:(NSString * _Nonnull)domain code:(NSInteger)code userInfo:(NSDictionary<NSString *, id> * _Nullable)userInfo SWIFT_UNAVAILABLE;
+@end
+
+typedef SWIFT_ENUM_NAMED(NSUInteger, SNRAIAssistantChatErrorType, "SNRAIAssistantChatErrorType", open) {
+  SNRAIAssistantChatErrorTypeUnknownError SWIFT_COMPILE_NAME("unknownError") = 0,
+  SNRAIAssistantChatErrorTypeGraphError SWIFT_COMPILE_NAME("graphError") = 1,
+  SNRAIAssistantChatErrorTypeValidationFailed SWIFT_COMPILE_NAME("validationFailed") = 2,
+  SNRAIAssistantChatErrorTypeUsageLimitExceeded SWIFT_COMPILE_NAME("usageLimitExceeded") = 3,
+  SNRAIAssistantChatErrorTypeHttpError SWIFT_COMPILE_NAME("httpError") = 4,
+  SNRAIAssistantChatErrorTypeNetworkError SWIFT_COMPILE_NAME("networkError") = 5,
+  SNRAIAssistantChatErrorTypeConnectionLostUnrecovered SWIFT_COMPILE_NAME("connectionLostUnrecovered") = 6,
+  SNRAIAssistantChatErrorTypeChatInvalidated SWIFT_COMPILE_NAME("chatInvalidated") = 7,
+  SNRAIAssistantChatErrorTypeThreadIdMissing SWIFT_COMPILE_NAME("threadIdMissing") = 8,
+  SNRAIAssistantChatErrorTypeDoNotTrackEnabledChatUnavailable SWIFT_COMPILE_NAME("doNotTrackEnabledChatUnavailable") = 9,
+  SNRAIAssistantChatErrorTypePartialElement SWIFT_COMPILE_NAME("partialElement") = 10,
+  SNRAIAssistantChatErrorTypeInvalidRequest SWIFT_COMPILE_NAME("invalidRequest") = 11,
+  SNRAIAssistantChatErrorTypeThreadAlreadyStarted SWIFT_COMPILE_NAME("threadAlreadyStarted") = 12,
+  SNRAIAssistantChatErrorTypeTurnInProgress SWIFT_COMPILE_NAME("turnInProgress") = 13,
+  SNRAIAssistantChatErrorTypeTurnCancelled SWIFT_COMPILE_NAME("turnCancelled") = 14,
+};
+
 @class SNRApiErrorBody;
 SWIFT_ENUM_FWD_DECL(NSInteger, SNRApiErrorType)
 SWIFT_ENUM_FWD_DECL(NSInteger, SNRApiErrorHttpErrorCategory)
@@ -2280,6 +2832,7 @@ typedef SWIFT_ENUM_NAMED(NSInteger, SNRErrorCode, "SNRErrorCode", open) {
   SNRErrorCodeInvalidEtagCacheResponseApiError SWIFT_COMPILE_NAME("invalidEtagCacheResponseApiError") = -107,
   SNRErrorCodeRequestBlockedByCircuitBreakerApiError SWIFT_COMPILE_NAME("requestBlockedByCircuitBreakerApiError") = -108,
   SNRErrorCodeRequestBlockedByIncognitoModeApiError SWIFT_COMPILE_NAME("requestBlockedByIncognitoModeApiError") = -109,
+  SNRErrorCodeStreamInterruptedApiError SWIFT_COMPILE_NAME("streamInterruptedApiError") = -111,
   SNRErrorCodeClientSessionUnauthorizedApiError SWIFT_COMPILE_NAME("clientSessionUnauthorizedApiError") = 3200,
   SNRErrorCodeClientSessionExpiredApiError SWIFT_COMPILE_NAME("clientSessionExpiredApiError") = 3210,
   SNRErrorCodeClientSessionAlreadySignedOutApiError SWIFT_COMPILE_NAME("clientSessionAlreadySignedOutApiError") = 3220,
@@ -2296,6 +2849,17 @@ typedef SWIFT_ENUM_NAMED(NSInteger, SNRErrorCode, "SNRErrorCode", open) {
   SNRErrorCodeInAppRenderingVariantError SWIFT_COMPILE_NAME("inAppRenderingVariantError") = 4150,
   SNRErrorCodeInAppLowPriorityError SWIFT_COMPILE_NAME("inAppLowPriorityError") = 4151,
   SNRErrorCodeInAppUnknownError SWIFT_COMPILE_NAME("inAppUnknownError") = 4160,
+  SNRErrorCodeAIAssistantChatInvalidatedError SWIFT_COMPILE_NAME("AIAssistantChatInvalidatedError") = 4210,
+  SNRErrorCodeAIAssistantChatThreadIdMissingError SWIFT_COMPILE_NAME("AIAssistantChatThreadIdMissingError") = 4220,
+  SNRErrorCodeAIAssistantChatBlockedByIncognitoModeError SWIFT_COMPILE_NAME("AIAssistantChatBlockedByIncognitoModeError") = 4230,
+  SNRErrorCodeAIAssistantChatNotFoundError SWIFT_COMPILE_NAME("AIAssistantChatNotFoundError") = 4240,
+  SNRErrorCodeAIAssistantChatTurnError SWIFT_COMPILE_NAME("AIAssistantChatTurnError") = 4260,
+  SNRErrorCodeAIAssistantChatApiError SWIFT_COMPILE_NAME("AIAssistantChatApiError") = 4270,
+  SNRErrorCodeAIAssistantChatPartialElementError SWIFT_COMPILE_NAME("AIAssistantChatPartialElementError") = 4280,
+  SNRErrorCodeAIAssistantChatThreadAlreadyStartedError SWIFT_COMPILE_NAME("AIAssistantChatThreadAlreadyStartedError") = 4290,
+  SNRErrorCodeAIAssistantChatTurnInProgressError SWIFT_COMPILE_NAME("AIAssistantChatTurnInProgressError") = 4300,
+  SNRErrorCodeAIAssistantChatTurnCancelledError SWIFT_COMPILE_NAME("AIAssistantChatTurnCancelledError") = 4310,
+  SNRErrorCodeAIAssistantChatFeedbackAlreadySentError SWIFT_COMPILE_NAME("AIAssistantChatFeedbackAlreadySentError") = 4320,
 };
 
 SWIFT_PROTOCOL("_TtP11SyneriseSDK28SNRSwiftCommandProxyProtocol_")
@@ -2592,6 +3156,8 @@ typedef SWIFT_ENUM_NAMED(NSInteger, SNRSyneriseSource, "SyneriseSource", open) {
   SNRSyneriseSourceInAppMessage SWIFT_COMPILE_NAME("inAppMessage") = 1,
 /// Inline In-App Message campaign
   SNRSyneriseSourceInlineInAppMessage SWIFT_COMPILE_NAME("inlineInAppMessage") = 2,
+/// AI Assistant chat
+  SNRSyneriseSourceAIAssistant SWIFT_COMPILE_NAME("AIAssistant") = 3,
 };
 
 SWIFT_ENUM_FWD_DECL(NSUInteger, SNRTokenOrigin)

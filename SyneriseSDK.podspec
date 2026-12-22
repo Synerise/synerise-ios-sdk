@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
   s.name                  = "SyneriseSDK"
-  s.version               = "6.2.0"
-  s.summary               = "This is the Synerise iOS SDK (v. 6.2.0) for Synerise platform."
+  s.version               = "6.3.0"
+  s.summary               = "This is the Synerise iOS SDK (v. 6.3.0) for Synerise platform."
   s.description = <<-DESC
   Synerise is cutting-edge AI-driven infrastructure tailored for collecting, analyzing, and interpreting behavioral data.
   By leveraging the power of AI and machine learning, we transform raw behavioral data into actionable intelligence, 
@@ -29,7 +29,7 @@ Pod::Spec.new do |s|
   s.author                = { "Synerise" => "developer@synerise.com" }
   s.readme                = 'https://github.com/Synerise/synerise-ios-sdk/blob/master/README.md'
   s.changelog             = 'https://github.com/Synerise/synerise-ios-sdk/blob/master/CHANGELOG.md'
-  s.source                = { :http => 'https://github.com/Synerise/synerise-ios-sdk/releases/download/6.2.0/SyneriseSDK.xcframework.zip', :sha256 => '23e76624fb5ee014b24e428dce9a3894248699d76cfeeb3779f42b7504ffcdc9' }
+  s.source                = { :http => 'https://github.com/Synerise/synerise-ios-sdk/releases/download/6.3.0/SyneriseSDK.xcframework.zip', :sha256 => '8426b6a3530c102a9a91b5be1af88b2a41ca4cfc29a8afb2fc1569567fe7d90f' }
   s.frameworks            = 'Foundation', 'UIKit', 'UserNotifications', 'UserNotificationsUI', 'CoreData', 'WebKit', 'SystemConfiguration', 'MobileCoreServices', 'CoreTelephony'
   s.library               = 'sqlite3'
   s.platform              = :ios, "15.0"

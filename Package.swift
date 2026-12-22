@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "SyneriseSDK",
-            url: "https://github.com/Synerise/synerise-ios-sdk/releases/download/6.2.0/SyneriseSDK.xcframework.zip",
-            checksum: "23e76624fb5ee014b24e428dce9a3894248699d76cfeeb3779f42b7504ffcdc9"
+            url: "https://github.com/Synerise/synerise-ios-sdk/releases/download/6.3.0/SyneriseSDK.xcframework.zip",
+            checksum: "8426b6a3530c102a9a91b5be1af88b2a41ca4cfc29a8afb2fc1569567fe7d90f"
         )
     ]
 )
