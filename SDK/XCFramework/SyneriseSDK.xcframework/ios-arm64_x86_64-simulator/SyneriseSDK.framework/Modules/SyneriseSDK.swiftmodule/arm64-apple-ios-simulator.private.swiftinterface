@@ -605,6 +605,7 @@ public enum SyneriseApiQuerySortingOrderString {
   @objc(SNRSyneriseSourceSimplePush) case simplePush
   @objc(SNRSyneriseSourceInAppMessage) case inAppMessage
   @objc(SNRSyneriseSourceInlineInAppMessage) case inlineInAppMessage
+  @objc(SNRSyneriseSourceAIAssistant) case AIAssistant
   public init?(rawValue: Swift::Int)
   public typealias RawValue = Swift::Int
   public var rawValue: Swift::Int {
@@ -993,6 +994,7 @@ public let SNRSingleMediaContentExtensionViewControllerCategoryIdentifier: Swift
   @objc(SNRErrorCodeInvalidEtagCacheResponseApiError) case invalidEtagCacheResponseApiError = -107
   @objc(SNRErrorCodeRequestBlockedByCircuitBreakerApiError) case requestBlockedByCircuitBreakerApiError = -108
   @objc(SNRErrorCodeRequestBlockedByIncognitoModeApiError) case requestBlockedByIncognitoModeApiError = -109
+  @objc(SNRErrorCodeStreamInterruptedApiError) case streamInterruptedApiError = -111
   @objc(SNRErrorCodeClientSessionUnauthorizedApiError) case clientSessionUnauthorizedApiError = 3200
   @objc(SNRErrorCodeClientSessionExpiredApiError) case clientSessionExpiredApiError = 3210
   @objc(SNRErrorCodeClientSessionAlreadySignedOutApiError) case clientSessionAlreadySignedOutApiError = 3220
@@ -1009,6 +1011,17 @@ public let SNRSingleMediaContentExtensionViewControllerCategoryIdentifier: Swift
   @objc(SNRErrorCodeInAppRenderingVariantError) case inAppRenderingVariantError = 4150
   @objc(SNRErrorCodeInAppLowPriorityError) case inAppLowPriorityError = 4151
   @objc(SNRErrorCodeInAppUnknownError) case inAppUnknownError = 4160
+  @objc(SNRErrorCodeAIAssistantChatInvalidatedError) case AIAssistantChatInvalidatedError = 4210
+  @objc(SNRErrorCodeAIAssistantChatThreadIdMissingError) case AIAssistantChatThreadIdMissingError = 4220
+  @objc(SNRErrorCodeAIAssistantChatBlockedByIncognitoModeError) case AIAssistantChatBlockedByIncognitoModeError = 4230
+  @objc(SNRErrorCodeAIAssistantChatNotFoundError) case AIAssistantChatNotFoundError = 4240
+  @objc(SNRErrorCodeAIAssistantChatTurnError) case AIAssistantChatTurnError = 4260
+  @objc(SNRErrorCodeAIAssistantChatApiError) case AIAssistantChatApiError = 4270
+  @objc(SNRErrorCodeAIAssistantChatPartialElementError) case AIAssistantChatPartialElementError = 4280
+  @objc(SNRErrorCodeAIAssistantChatThreadAlreadyStartedError) case AIAssistantChatThreadAlreadyStartedError = 4290
+  @objc(SNRErrorCodeAIAssistantChatTurnInProgressError) case AIAssistantChatTurnInProgressError = 4300
+  @objc(SNRErrorCodeAIAssistantChatTurnCancelledError) case AIAssistantChatTurnCancelledError = 4310
+  @objc(SNRErrorCodeAIAssistantChatFeedbackAlreadySentError) case AIAssistantChatFeedbackAlreadySentError = 4320
   public init?(rawValue: Swift::Int)
   public typealias RawValue = Swift::Int
   public var rawValue: Swift::Int {
@@ -1690,6 +1703,358 @@ public enum NotificationServiceExtensionOptionsKey {
   @objc override public init(label: Swift::String, params: SyneriseSDK::TrackerParams?)
   @objc deinit
 }
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAI) final public class AI : ObjectiveC::NSObject {
+  @objc(assistant) public static var assistant: SyneriseSDK::AIAssistant {
+    @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAIAssistant) final public class AIAssistant : ObjectiveC::NSObject {
+  @objc deinit
+  @objc(startChatWithOptions:success:failure:) final public func startChat(options: SyneriseSDK::AIAssistantChatOptions? = nil, success: @escaping (SyneriseSDK::AIAssistantChat) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(resumeChatWithThreadId:options:success:failure:) final public func resumeChat(threadId: Swift::String, options: SyneriseSDK::AIAssistantChatOptions? = nil, success: @escaping (SyneriseSDK::AIAssistantChat) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(resumeLastChatWithOptions:success:failure:) final public func resumeLastChat(options: SyneriseSDK::AIAssistantChatOptions? = nil, success: @escaping (SyneriseSDK::AIAssistantChat) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(getConversationsWithSuccess:failure:) final public func getConversations(success: @escaping ([SyneriseSDK::AIAssistantConversationInfo]) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantConversationInfo) public class AIAssistantConversationInfo : SyneriseSDK::BaseModel {
+  @objc final public let threadId: Swift::String
+  @objc final public let agentType: Swift::String?
+  @objc final public let createdAt: Foundation::Date?
+  @objc final public let title: Swift::String?
+  @objc final public let summary: Swift::String?
+  @objc final public let meta: [Swift::String : Any]?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAIAssistantBubbleTextElement) public class AIAssistantBubbleTextElement : SyneriseSDK::AIAssistantElement {
+  @objc final public let text: Swift::String
+  @objc final public let productLinks: [SyneriseSDK::AIAssistantProductLink]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantButtonAction) public class AIAssistantButtonAction : SyneriseSDK::BaseModel {
+  @objc final public let type: SyneriseSDK::AIAssistantButtonActionType
+  @objc final public let content: Swift::String?
+  @objc final public let url: Swift::String?
+  @objc final public let name: Swift::String?
+  @objc final public let params: [Swift::String : Any]
+  @objc final public let command: [Swift::String : Any]
+  @objc final public let rawJSON: [Swift::String : Any]
+  @objc deinit
+}
+public typealias SNRAIAssistantButtonActionTypeString = Swift::String
+public enum AIAssistantButtonActionTypeString {
+  public static let unknown: Swift::String
+  public static let message: Swift::String
+  public static let redirect: Swift::String
+  public static let custom: Swift::String
+  public static let command: Swift::String
+}
+@objc(SNRAIAssistantButtonActionType) public enum AIAssistantButtonActionType : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRAIAssistantButtonActionTypeUnknown) case unknown = 0
+  @objc(SNRAIAssistantButtonActionTypeMessage) case message
+  @objc(SNRAIAssistantButtonActionTypeRedirect) case redirect
+  @objc(SNRAIAssistantButtonActionTypeCustom) case custom
+  @objc(SNRAIAssistantButtonActionTypeCommand) case command
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::AIAssistantButtonActionType
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAIAssistantButtonElement) public class AIAssistantButtonElement : SyneriseSDK::AIAssistantElement {
+  @objc final public let text: Swift::String
+  @objc final public let iconLeft: Swift::String?
+  @objc final public let iconRight: Swift::String?
+  @objc final public let tooltip: SyneriseSDK::AIAssistantTooltip?
+  @objc final public let isDisabled: Swift::Bool
+  @objc final public let action: SyneriseSDK::AIAssistantButtonAction
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAIAssistantCarouselElement) public class AIAssistantCarouselElement : SyneriseSDK::AIAssistantElement {
+  @objc final public let products: [SyneriseSDK::AIAssistantProduct]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantElement) public class AIAssistantElement : SyneriseSDK::BaseModel {
+  @objc final public let type: SyneriseSDK::AIAssistantElementType
+  @objc final public let typeName: Swift::String
+  @objc public var seqNo: Foundation::NSNumber? {
+    get
+  }
+  @objc public var isPartial: Swift::Bool {
+    get
+  }
+  @objc final public let rawJSON: [Swift::String : Any]
+  @objc deinit
+}
+public typealias SNRAIAssistantElementTypeString = Swift::String
+public enum AIAssistantElementTypeString {
+  public static let unknown: Swift::String
+  public static let text: Swift::String
+  public static let bubbleText: Swift::String
+  public static let carousel: Swift::String
+  public static let button: Swift::String
+}
+@objc(SNRAIAssistantElementType) public enum AIAssistantElementType : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRAIAssistantElementTypeUnknown) case unknown = 0
+  @objc(SNRAIAssistantElementTypeText) case text
+  @objc(SNRAIAssistantElementTypeBubbleText) case bubbleText
+  @objc(SNRAIAssistantElementTypeCarousel) case carousel
+  @objc(SNRAIAssistantElementTypeButton) case button
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::AIAssistantElementType
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAIAssistantTextElement) public class AIAssistantTextElement : SyneriseSDK::AIAssistantElement {
+  @objc final public let text: Swift::String
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantMessage) public class AIAssistantMessage : SyneriseSDK::BaseModel {
+  @objc final public let type: SyneriseSDK::AIAssistantMessageType
+  @objc final public let elements: [SyneriseSDK::AIAssistantElement]
+  @objc final public let seqNo: Foundation::NSNumber?
+  @objc final public let isHighlighted: Swift::Bool
+  @objc final public let correlationId: Swift::String?
+  @objc final public let messageId: Swift::String?
+  @objc final public let isPartial: Swift::Bool
+  @objc final public let feedback: SyneriseSDK::AIAssistantFeedback?
+  @objc final public let rawJSON: [Swift::String : Any]
+  @objc public func isAIMessage() -> Swift::Bool
+  @objc public func isHumanMessage() -> Swift::Bool
+  @objc public func getHumanText() -> Swift::String?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantFeedback) public class AIAssistantFeedback : SyneriseSDK::BaseModel {
+  @objc final public let vote: SyneriseSDK::AIAssistantFeedbackVote
+  @objc final public let comment: Swift::String?
+  @objc deinit
+}
+public typealias SNRAIAssistantFeedbackVoteString = Swift::String
+public enum AIAssistantFeedbackVoteString {
+  public static let positive: Swift::String
+  public static let negative: Swift::String
+}
+@objc(SNRAIAssistantFeedbackVote) public enum AIAssistantFeedbackVote : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRAIAssistantFeedbackVotePositive) case positive = 0
+  @objc(SNRAIAssistantFeedbackVoteNegative) case negative
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::AIAssistantFeedbackVote?
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+public typealias SNRAIAssistantMessageTypeString = Swift::String
+public enum AIAssistantMessageTypeString {
+  public static let unknown: Swift::String
+  public static let human: Swift::String
+  public static let ai: Swift::String
+}
+@objc(SNRAIAssistantMessageType) public enum AIAssistantMessageType : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRAIAssistantMessageTypeUnknown) case unknown = 0
+  @objc(SNRAIAssistantMessageTypeHuman) case human
+  @objc(SNRAIAssistantMessageTypeAI) case ai
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::AIAssistantMessageType
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantProduct) public class AIAssistantProduct : SyneriseSDK::BaseModel {
+  @objc final public let itemId: Swift::String?
+  @objc final public let imageUrl: Swift::String?
+  @objc final public let title: Swift::String?
+  @objc final public let descriptionText: Swift::String?
+  @objc final public let price: Foundation::NSNumber?
+  @objc final public let salePrice: Foundation::NSNumber?
+  @objc final public let currency: Swift::String?
+  @objc final public let meta: [Swift::String]
+  @objc final public let attributes: [Swift::String : Any]
+  @objc final public let action: SyneriseSDK::AIAssistantButtonAction?
+  @objc final public let correlationId: Swift::String?
+  @objc final public let campaignId: Swift::String?
+  @objc final public let searchCorrelationId: Swift::String?
+  @objc public var seqNo: Foundation::NSNumber? {
+    get
+  }
+  @objc public var isPartial: Swift::Bool {
+    get
+  }
+  @objc final public let rawJSON: [Swift::String : Any]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantProductLink) public class AIAssistantProductLink : SyneriseSDK::BaseModel {
+  @objc final public let itemId: Swift::String
+  @objc final public let url: Swift::String
+  @objc final public let correlationId: Swift::String?
+  @objc final public let campaignId: Swift::String?
+  @objc final public let searchCorrelationId: Swift::String?
+  @objc public var seqNo: Foundation::NSNumber? {
+    get
+  }
+  @objc public var isPartial: Swift::Bool {
+    get
+  }
+  @objc final public let rawJSON: [Swift::String : Any]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantToolStatus) public class AIAssistantToolStatus : SyneriseSDK::BaseModel {
+  @objc final public let type: SyneriseSDK::AIAssistantToolStatusType
+  @objc final public let toolCallId: Swift::String
+  @objc final public let displayName: Swift::String?
+  @objc final public let arguments: [Swift::String : Any]
+  @objc deinit
+}
+public typealias SNRAIAssistantToolStatusTypeString = Swift::String
+public enum AIAssistantToolStatusTypeString {
+  public static let unknown: Swift::String
+  public static let started: Swift::String
+  public static let completed: Swift::String
+  public static let failed: Swift::String
+}
+@objc(SNRAIAssistantToolStatusType) public enum AIAssistantToolStatusType : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRAIAssistantToolStatusTypeUnknown) case unknown = 0
+  @objc(SNRAIAssistantToolStatusTypeStarted) case started
+  @objc(SNRAIAssistantToolStatusTypeCompleted) case completed
+  @objc(SNRAIAssistantToolStatusTypeFailed) case failed
+  public static func fromString(_ string: Swift::String?) -> SyneriseSDK::AIAssistantToolStatusType
+  public func toString() -> Swift::String
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@objc(SNRAIAssistantChatState) public enum AIAssistantChatState : Swift::Int {
+  @objc(SNRAIAssistantChatStateReady) case ready
+  @objc(SNRAIAssistantChatStateResponding) case responding
+  @objc(SNRAIAssistantChatStateInvalidated) case invalidated
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc(SNRAIAssistantChatDelegate) public protocol AIAssistantChatDelegate {
+  @objc(SNR_chat:didReceiveMessage:) func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didReceiveMessage message: SyneriseSDK::AIAssistantMessage)
+  @objc(SNR_chat:didReceivePartialMessage:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didReceivePartialMessage message: SyneriseSDK::AIAssistantMessage)
+  @objc(SNR_chat:didRetractPartialMessagesWithIds:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didRetractPartialMessagesWithIds messageIds: [Swift::String])
+  @objc(SNR_chat:didChangeToolStatus:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didChangeToolStatus toolStatus: SyneriseSDK::AIAssistantToolStatus)
+  @objc(SNR_chat:didChangeTitle:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didChangeTitle title: Swift::String)
+  @objc(SNR_chat:didAssignThreadId:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didAssignThreadId threadId: Swift::String)
+  @objc(SNR_chat:didReceiveError:) func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didReceiveError error: SyneriseSDK::SNRAIAssistantChatError)
+  @objc(SNR_chat:didChangeState:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didChangeState state: SyneriseSDK::AIAssistantChatState)
+  @objc(SNR_chat:didCompleteTurn:) func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didCompleteTurn turn: SyneriseSDK::AIAssistantTurn)
+  @objc(SNR_chat:didRequestCustomActionWithName:parameters:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didRequestCustomAction name: Swift::String, parameters: [Swift::String : Any])
+  @objc(SNR_chat:didRequestCommand:) optional func snr_chat(_ chat: SyneriseSDK::AIAssistantChat, didRequestCommand command: [Swift::String : Any])
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantChat) final public class AIAssistantChat : ObjectiveC::NSObject {
+  @objc weak final public var delegate: (any SyneriseSDK::AIAssistantChatDelegate)?
+  @objc final public var threadId: Swift::String? {
+    @objc get
+  }
+  @objc final public var title: Swift::String? {
+    @objc get
+  }
+  @objc final public var state: SyneriseSDK::AIAssistantChatState {
+    @objc get
+  }
+  @objc final public var additionalContext: [Swift::String : Any]? {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+  @objc final public func isInvalidated() -> Swift::Bool
+  @objc(setAdditionalContextValue:forKey:) final public func setAdditionalContextValue(_ value: Any, forKey key: Swift::String)
+  @objc final public func cancelTurn()
+  @objc final public func getMessages() -> [SyneriseSDK::AIAssistantMessage]
+  @objc final public func getRunningTurnMessages() -> [SyneriseSDK::AIAssistantMessage]
+  @objc(getHistoryWithSuccess:failure:) final public func getHistory(success: @escaping (SyneriseSDK::AIAssistantHistory) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @discardableResult
+  @objc(requestWelcomeMessage:) final public func requestWelcomeMessage(text: Swift::String?) -> Swift::Bool
+  @discardableResult
+  @objc(sendMessage:) final public func sendMessage(text: Swift::String) -> Swift::Bool
+  @discardableResult
+  @objc(sendButtonAction:) final public func sendButtonAction(button: SyneriseSDK::AIAssistantButtonElement) -> Swift::Bool
+  @objc(getPublicSettingsWithSuccess:failure:) final public func getPublicSettings(success: @escaping (SyneriseSDK::AIAssistantPublicSettings) -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(reportProductClick:success:failure:) final public func reportProductClick(product: SyneriseSDK::AIAssistantProduct, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @objc(reportProductLinkClick:success:failure:) final public func reportProductLinkClick(productLink: SyneriseSDK::AIAssistantProductLink, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+  @discardableResult
+  @objc(handleProductClick:) final public func handleProductClick(product: SyneriseSDK::AIAssistantProduct) -> Swift::Bool
+  @discardableResult
+  @objc(handleProductLinkClick:) final public func handleProductLinkClick(productLink: SyneriseSDK::AIAssistantProductLink) -> Swift::Bool
+  @objc(sendResponseFeedback:vote:comment:success:failure:) final public func sendResponseFeedback(message: SyneriseSDK::AIAssistantMessage, vote: SyneriseSDK::AIAssistantFeedbackVote, comment: Swift::String?, success: @escaping () -> Swift::Void, failure: @escaping (SyneriseSDK::SNRApiError) -> Swift::Void)
+}
+@_inheritsConvenienceInitializers @objc(SNRAIAssistantChatOptions) final public class AIAssistantChatOptions : ObjectiveC::NSObject {
+  @objc final public var assistantId: Swift::String?
+  @objc final public var additionalContext: [Swift::String : Any]?
+  @objc final public var isHumanMessageEchoEnabled: Swift::Bool
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantTurn) final public class AIAssistantTurn : ObjectiveC::NSObject {
+  @objc final public let seqNo: Foundation::NSNumber?
+  @objc final public let messages: [SyneriseSDK::AIAssistantMessage]
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantChatError) final public class SNRAIAssistantChatError : SyneriseSDK::SNRError, @unchecked Swift::Sendable {
+  @objc final public let type: SyneriseSDK::SNRAIAssistantChatErrorType
+  @objc final public let retryAfterSeconds: Swift::Int
+  @objc final public let httpCode: Swift::Int
+  @objc final public let errorCode: Swift::String?
+  @objc final public let stage: Swift::String?
+  @objc final public let hasEndedTurn: Swift::Bool
+  @objc deinit
+}
+@objc(SNRAIAssistantChatErrorType) public enum SNRAIAssistantChatErrorType : Swift::UInt, Swift::RawRepresentable {
+  @objc(SNRAIAssistantChatErrorTypeUnknownError) case unknownError = 0
+  @objc(SNRAIAssistantChatErrorTypeGraphError) case graphError
+  @objc(SNRAIAssistantChatErrorTypeValidationFailed) case validationFailed
+  @objc(SNRAIAssistantChatErrorTypeUsageLimitExceeded) case usageLimitExceeded
+  @objc(SNRAIAssistantChatErrorTypeHttpError) case httpError
+  @objc(SNRAIAssistantChatErrorTypeNetworkError) case networkError
+  @objc(SNRAIAssistantChatErrorTypeConnectionLostUnrecovered) case connectionLostUnrecovered
+  @objc(SNRAIAssistantChatErrorTypeChatInvalidated) case chatInvalidated
+  @objc(SNRAIAssistantChatErrorTypeThreadIdMissing) case threadIdMissing
+  @objc(SNRAIAssistantChatErrorTypeDoNotTrackEnabledChatUnavailable) case doNotTrackEnabledChatUnavailable
+  @objc(SNRAIAssistantChatErrorTypePartialElement) case partialElement
+  @objc(SNRAIAssistantChatErrorTypeInvalidRequest) case invalidRequest
+  @objc(SNRAIAssistantChatErrorTypeThreadAlreadyStarted) case threadAlreadyStarted
+  @objc(SNRAIAssistantChatErrorTypeTurnInProgress) case turnInProgress
+  @objc(SNRAIAssistantChatErrorTypeTurnCancelled) case turnCancelled
+  public init?(rawValue: Swift::UInt)
+  public typealias RawValue = Swift::UInt
+  public var rawValue: Swift::UInt {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantTooltip) public class AIAssistantTooltip : SyneriseSDK::BaseModel {
+  @objc final public let title: Swift::String
+  @objc final public let descriptionText: Swift::String?
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantPublicSettings) public class AIAssistantPublicSettings : SyneriseSDK::BaseModel {
+  @objc final public let isResponseFeedbackEnabled: Swift::Bool
+  @objc final public let isAssistantVisible: Swift::Bool
+  @objc final public let isCartEnabled: Swift::Bool
+  @objc final public let rawJSON: [Swift::String : Any]
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(SNRAIAssistantUnknownElement) public class AIAssistantUnknownElement : SyneriseSDK::AIAssistantElement {
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc(SNRAIAssistantHistory) final public class AIAssistantHistory : ObjectiveC::NSObject {
+  @objc final public let threadId: Swift::String
+  @objc final public let messages: [SyneriseSDK::AIAssistantMessage]
+  @objc deinit
+}
 extension SyneriseSDK::TrackerAutoTrackMode : Swift::Equatable {}
 extension SyneriseSDK::TrackerAutoTrackMode : Swift::Hashable {}
 extension SyneriseSDK::TrackerAutoTrackMode : Swift::RawRepresentable {}
@@ -1754,3 +2119,18 @@ extension SyneriseSDK::PromotionDiscountMode : Swift::Equatable {}
 extension SyneriseSDK::PromotionDiscountMode : Swift::Hashable {}
 extension SyneriseSDK::ClientSignOutMode : Swift::Equatable {}
 extension SyneriseSDK::ClientSignOutMode : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantButtonActionType : Swift::Equatable {}
+extension SyneriseSDK::AIAssistantButtonActionType : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantElementType : Swift::Equatable {}
+extension SyneriseSDK::AIAssistantElementType : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantFeedbackVote : Swift::Equatable {}
+extension SyneriseSDK::AIAssistantFeedbackVote : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantMessageType : Swift::Equatable {}
+extension SyneriseSDK::AIAssistantMessageType : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantToolStatusType : Swift::Equatable {}
+extension SyneriseSDK::AIAssistantToolStatusType : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantChatState : Swift::Equatable {}
+extension SyneriseSDK::AIAssistantChatState : Swift::Hashable {}
+extension SyneriseSDK::AIAssistantChatState : Swift::RawRepresentable {}
+extension SyneriseSDK::SNRAIAssistantChatErrorType : Swift::Equatable {}
+extension SyneriseSDK::SNRAIAssistantChatErrorType : Swift::Hashable {}

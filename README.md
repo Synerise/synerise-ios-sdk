@@ -1,4 +1,4 @@
-# Synerise iOS SDK (v6.2.0)
+# Synerise iOS SDK (v6.3.0)
 
 [![Platform](https://img.shields.io/badge/platform-iOS-orange.svg)](https://github.com/synerise/synerise-ios-sdk)
 [![Languages](https://img.shields.io/badge/language-Objective--C%20%7C%20Swift-orange.svg)](https://github.com/synerise/synerise-ios-sdk)

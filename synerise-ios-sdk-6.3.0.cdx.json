@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:65ce4a76-f11d-41eb-a1fe-03fae100a447",
+  "serialNumber": "urn:uuid:5f16a5a4-2775-4005-a88c-c2743c0bb7d0",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-14T11:54:40Z",
+    "timestamp": "2026-12-22T12:53:27Z",
     "authors": [
       {
         "name": "Synerise",
@@ -13,10 +13,10 @@
     ],
     "component": {
       "type": "library",
-      "bom-ref": "pkg:github/Synerise/synerise-ios-sdk@6.2.0",
+      "bom-ref": "pkg:github/Synerise/synerise-ios-sdk@6.3.0",
       "name": "SyneriseSDK",
-      "version": "6.2.0",
-      "description": "This is the Synerise iOS SDK (v. 6.2.0) for Synerise platform.",
+      "version": "6.3.0",
+      "description": "This is the Synerise iOS SDK (v. 6.3.0) for Synerise platform.",
       "supplier": {
         "name": "Synerise S.A.",
         "url": ["https://www.synerise.com"]
@@ -29,7 +29,7 @@
           }
         }
       ],
-      "purl": "pkg:github/Synerise/synerise-ios-sdk@6.2.0",
+      "purl": "pkg:github/Synerise/synerise-ios-sdk@6.3.0",
       "externalReferences": [
         {
           "type": "website",
@@ -162,7 +162,7 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/Synerise/synerise-ios-sdk@6.2.0",
+      "ref": "pkg:github/Synerise/synerise-ios-sdk@6.3.0",
       "dependsOn": [
         "pkg:github/AFNetworking/AFNetworking@3.2.1",
         "pkg:github/steipete/Aspects@1.4.2",

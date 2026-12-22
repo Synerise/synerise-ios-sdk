@@ -3,6 +3,22 @@ All notable changes to this project will be documented in this file.
 
 Note that Objective-C class names are prefixed by `SNR`. In the changelog below, these are names used in Swift, without the prefix.
 
+## [6.3.0] - 2026-12-22
+
+### Added
+- We added the `AI` module with the AI Assistant feature. It lets the user talk with the Synerise AI Assistant in your application: ask questions, get answers with products. `AI.assistant` gives access to the AI Assistant feature.
+- `AIAssistant` for starting new chats, resuming earlier chats and getting the list of conversations of the client.
+- `AIAssistantChat` as a single conversation with the assistant. It sends the user's messages and button actions, gives access to the messages and the history of the conversation, reports product clicks and sends ratings of the assistant's answers. `AIAssistantChatOptions` is used to configure the assistant.
+- `AIAssistantChatDelegate` for receiving the messages of the assistant and other events of the chat, such as state changes, the title of the conversation and errors.
+- `AIAssistantMessage` and other models of the conversation: elements of messages (texts, products and buttons), the history, the conversations and the settings of the assistant.
+- `SNRAIAssistantChatError` with `SNRAIAssistantChatErrorType` for the errors of the chat passed to `AIAssistantChatDelegate`, and new AI Assistant error codes in `SNRErrorCode`.
+- `SRInApp.ai.assistant` object to the JS interface in the in-app messaging module. It lets overlay and inline in-app messages run AI Assistant chats.
+- `AIAssistant` as new value in `SyneriseSource` for URL and deep link actions opened from AI Assistant buttons and products.
+
+### Changed
+- The privacy manifest of the SDK declares Other User Content (linked to the user, not used for tracking, for app functionality). AI Assistant sends the messages and the comments to ratings written by the user to Synerise. If your application uses AI Assistant, add this data type to the privacy details of your application in App Store Connect.
+
+
 ## [6.2.0] - 2026-12-14
 
 IMPORTANT:
@@ -14,6 +30,7 @@ IMPORTANT:
 - Optimization of the notification service extension processing.
 - Optimization of the in-app messaging module.
 - Improvements to stability.
+
 
 ## [6.1.3] - 2026-11-25
 
